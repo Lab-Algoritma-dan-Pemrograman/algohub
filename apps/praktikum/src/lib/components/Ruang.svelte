@@ -179,12 +179,21 @@
         await load(true);
       }
     }
-    saveTimer = setInterval(flush, 15000);
+    // 60 detik (sebelumnya 15): hemat kuota CDN/invokasi Vercel. Draft lokal
+    // tetap tersimpan tiap ketik (persistDirtyDraft), submit/waktu habis
+    // selalu flush penuh, dan tab hidden ikut flush bila ada yang dirty.
+    saveTimer = setInterval(flush, 60000);
+    document.addEventListener('visibilitychange', handleVisibility);
   });
+
+  function handleVisibility() {
+    if (document.hidden && dirty.size > 0) void flush();
+  }
 
   onDestroy(() => {
     persistDirtyDraft();
     clearInterval(saveTimer);
+    document.removeEventListener('visibilitychange', handleVisibility);
   });
 </script>
 

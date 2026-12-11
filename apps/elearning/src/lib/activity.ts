@@ -2,7 +2,7 @@ import { PUBLIC_API_BASE_URL } from '$app/env/public';
 import { api } from './api.ts';
 import { session, type ElearningSessionUser } from './session.ts';
 import { appStore } from './stores/app.svelte.ts';
-const HEARTBEAT_MS = 60_000;
+const HEARTBEAT_MS = 300_000;
 const TAB_STALE_MS = 4_000;
 const TAB_KEY = 'study_time_active_tab';
 const TAB_TIME_KEY = 'study_time_active_tab_timestamp';
@@ -20,7 +20,8 @@ export interface ActivityOptions {
   user: ElearningSessionUser;
   pathname: () => string;
 }
-// Menggantikan blok useEffect di Layout.tsx lama: heartbeat tiap 30 detik, hitung waktu belajar
+// Menggantikan blok useEffect di Layout.tsx lama: heartbeat tiap 5 menit (hemat kuota
+// CDN/invokasi Vercel; tick belajar tetap dihitung lokal per detik), hitung waktu belajar
 // hanya di tab aktif, dan kirim sisa detik saat halaman ditutup.
 export function startActivity({ user, pathname }: ActivityOptions): () => void {
   const tabId = Math.random().toString(36).slice(2);

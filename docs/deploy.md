@@ -1,6 +1,6 @@
 # Deploy
 
-Rencana lengkap: `docs/updates/` (salinan `_update/2026-11-17-monorepo-sveltekit-go/08-deploy.md`).
+Rencana lengkap: `docs/updates/` (salinan `_docs/plan/2026-11-17-monorepo-sveltekit-go/08-deploy.md` di luar repo).
 
 ## Hasil Fase 0 (2026-11-17)
 

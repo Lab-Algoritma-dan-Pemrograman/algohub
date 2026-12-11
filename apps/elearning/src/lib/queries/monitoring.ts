@@ -34,7 +34,8 @@ export const activityLogsQuery = (page: number) =>
   });
 
 // Sesi lebih tua dari ambang dibersihkan backend; dipanggil saat refresh dan tiap 45 detik.
-export const STALE_SESSION_MINUTES = 2;
+// Selaras heartbeat 5 menit di activity.ts: sesi dianggap stale setelah 7 menit tanpa heartbeat.
+export const STALE_SESSION_MINUTES = 7;
 export async function cleanupStaleSessions(): Promise<void> {
   await api.monitoring.cleanupStale(STALE_SESSION_MINUTES);
   await queryClient.invalidateQueries({ queryKey: elearningKeys.monitoring.sessions() });

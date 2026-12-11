@@ -1,0 +1,14 @@
+name = "algohub-cron"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Pengganti pg_cron Supabase (job tiap menit POST /api/cron/auto-submit).
+# Secret wajib sama dengan CRON_SECRET backend:  wrangler secret put CRON_SECRET
+[triggers]
+crons = [
+  "* * * * *",
+  "*/30 * * * *",
+]
+
+[vars]
+API_BASE_URL = "https://api.algohub.web.id"

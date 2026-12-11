@@ -4,6 +4,16 @@ Semua perubahan penting dicatat di file ini. Format mengikuti [Keep a Changelog]
 
 ## [Belum dirilis]
 
+### Update 5: hemat kuota Vercel Hobby — autosave & heartbeat (2026-12-12)
+
+#### Latar belakang
+- Usage 30 hari mendekati batas Hobby: CDN Requests 995K/1M (99,5%), Fluid Provisioned Memory 282,8/360 GB-Hrs, Fluid Active CPU 2j56m/4j. Sumber request terbanyak adalah pola polling frontend, bukan traffic halaman.
+
+#### Diubah
+- `apps/praktikum/src/lib/components/Ruang.svelte`: autosave berkala 15 detik → 60 detik, ditambah flush saat tab hidden bila ada draft dirty. Draft lokal tetap tersimpan tiap ketikan dan jalur submit/waktu-habis selalu flush penuh, jadi tidak ada risiko kehilangan jawaban.
+- `apps/elearning/src/lib/activity.ts`: heartbeat 60 detik → 5 menit. Tick waktu belajar tetap lokal per detik; hanya frekuensi laporan ke server yang turun (±80%).
+- `apps/elearning/src/lib/queries/monitoring.ts`: `STALE_SESSION_MINUTES` 2 → 7, selaras interval heartbeat baru agar sesi aktif tidak terbersihkan dini.
+
 ### Update 4: migrasi aset publik ke Cloudflare R2 + perbaikan data mahasiswa terhapus (2026-11-27)
 
 #### Latar belakang

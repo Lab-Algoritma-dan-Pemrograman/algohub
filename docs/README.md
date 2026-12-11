@@ -6,4 +6,4 @@
 | [deploy.md](deploy.md) | Project Vercel, Supabase, scheduler, hasil Fase 0 |
 | [updates/](updates/) | Salinan dokumen update setelah selesai, `temuan.md` |
 
-Rencana Update 1 (sumber kebenaran selama update berjalan): `E:\rekapProject\project_ap\_update\2026-11-17-monorepo-sveltekit-go\`.
+Rencana Update 1 (sumber kebenaran selama update berjalan): `E:\rekapProject\project_ap\_docs\plan\2026-11-17-monorepo-sveltekit-go\`.

@@ -38,4 +38,4 @@ go test ./...
 
 ## Aturan
 
-Setiap perubahan di `apps/`, `backend/`, atau `packages/` wajib disertai entri di [CHANGELOG.md](CHANGELOG.md). Standar kode, aturan changelog, sub-agent, dan urutan fase ada di `E:\rekapProject\project_ap\_update\2026-11-17-monorepo-sveltekit-go\README.md`.
+Setiap perubahan di `apps/`, `backend/`, atau `packages/` wajib disertai entri di [CHANGELOG.md](CHANGELOG.md). Standar kode, aturan changelog, sub-agent, dan urutan fase ada di `E:\rekapProject\project_ap\_docs\plan\2026-11-17-monorepo-sveltekit-go\README.md`.
