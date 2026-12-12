@@ -4,6 +4,11 @@ Semua perubahan penting dicatat di file ini. Format mengikuti [Keep a Changelog]
 
 ## [Belum dirilis]
 
+### Update 8: ujian karyawan satu sesi (2026-12-12)
+
+#### Diubah
+- `backend/internal/usecase/praktikum/praktikum_usecase.go`: `ListSesi` untuk ujian praktik sekarang jatuh ke aktivasi ujian bergelombang NULL bila tidak ada aktivasi yang cocok dengan gelombang mahasiswa. Mengaktifkan ujian karyawan (TE AD/TE AE) pola 1 kelas 1 sesi yang aktivasinya tanpa gelombang, tanpa mengubah pencocokan gelombang untuk kelas reguler.
+
 ### Update 7: guard kanal OTP Supabase nonaktif (2026-12-12)
 
 #### Diubah

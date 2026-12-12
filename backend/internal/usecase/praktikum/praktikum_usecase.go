@@ -58,7 +58,14 @@ func (uc *PraktikumUsecase) ListSesi(userID int) ([]dto.SesiUserItem, error) {
 			if s.IsUjianPraktik {
 				gel = user.Gelombang
 			}
-			if a, err := uc.aktivasi.FindSesiByComposite(s.ID, *user.KelasID, *user.Shift, gel); err == nil {
+			a, err := uc.aktivasi.FindSesiByComposite(s.ID, *user.KelasID, *user.Shift, gel)
+			if err != nil && s.IsUjianPraktik && gel != nil {
+				// Sesi tunggal tanpa gelombang (mis. ujian karyawan 1 kelas 1 sesi):
+				// cocokkan aktivasi ujian bergelombang NULL agar semua mahasiswa
+				// kelas itu melihatnya, apa pun gelombang tercatat di akunnya.
+				a, err = uc.aktivasi.FindSesiByComposite(s.ID, *user.KelasID, *user.Shift, nil)
+			}
+			if err == nil {
 				full, _ := uc.aktivasi.FindSesiByID(a.ID)
 				aktivasiBySesi[s.ID] = full
 			}
