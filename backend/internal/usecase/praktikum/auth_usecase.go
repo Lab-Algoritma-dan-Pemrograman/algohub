@@ -245,6 +245,9 @@ func (uc *AuthUsecase) ForgotPassword(email string) dto.ForgotPasswordResponse {
 
 func (uc *AuthUsecase) ResetPassword(req dto.ResetPasswordViaOTPRequest) error {
 	norm := strings.ToLower(strings.TrimSpace(req.Email))
+	if uc.cfg.SupabaseURL == "" || uc.cfg.SupabaseServiceKey == "" {
+		return ErrBadRequest
+	}
 	admin := supabase.NewAdmin(uc.cfg.SupabaseURL, uc.cfg.SupabaseServiceKey)
 	if err := admin.VerifyRecoveryOTP(norm, req.Token, req.Password); err != nil {
 		return errors.Join(ErrBadRequest, err)

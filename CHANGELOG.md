@@ -4,6 +4,11 @@ Semua perubahan penting dicatat di file ini. Format mengikuti [Keep a Changelog]
 
 ## [Belum dirilis]
 
+### Update 7: guard kanal OTP Supabase nonaktif (2026-12-12)
+
+#### Diubah
+- `backend/internal/usecase/praktikum/auth_usecase.go`: `ResetPassword` sekarang menolak lebih awal bila `SUPABASE_URL`/`SUPABASE_SERVICE_KEY` kosong (ErrBadRequest), menyelaraskan dengan guard yang sudah ada di Register, ForgotPassword, dan sinkronisasi email profil. Setelah ini env storage/auth Supabase dapat dicabut tanpa mematahkan register, lupa password, maupun ganti email — login utama tetap hash lokal + JWT backend sendiri.
+
 ### Update 6: writer berkas ke Cloudflare R2 (2026-12-12)
 
 #### Ditambahkan
