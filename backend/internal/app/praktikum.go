@@ -13,6 +13,7 @@ import (
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/jwt"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/objectstore"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/ollama"
+	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/r2"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/supabase"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/vercelblob"
 )
@@ -28,14 +29,16 @@ func fbScryptConfig(cfg *config.Config) hash.FbScryptConfig {
 
 func newPraktikum(cfg *config.Config, db *gorm.DB) *deliveryhttp.Praktikum {
 	jm := jwt.NewManager(cfg.JWTSecret, cfg.JWTExpireHours)
-	// Vercel Blob didahulukan selama seluruh gateway HTTP Supabase membalas 402.
-	// Supabase tetap menjadi fallback agar konfigurasi lama bisa dipakai lagi.
+	// R2 didahulukan bila terkonfigurasi; Vercel Blob lalu Supabase Storage
+	// tetap menjadi fallback berurutan agar konfigurasi lama tidak langsung putus.
 	sb := objectstore.NewFailover(
+		r2.New(cfg.R2AccountID, cfg.R2AccessKeyID, cfg.R2SecretAccessKey, cfg.R2BucketPublic, cfg.R2PublicBaseURL),
 		vercelblob.New(cfg.PublicBlobReadWriteToken, vercelblob.Public),
 		supabase.New(cfg.SupabaseURL, cfg.SupabaseServiceKey, cfg.SupabaseBucket),
 	)
 	// Bucket privat khusus berkas laporan besar (baca via signed URL).
 	sbLaporan := objectstore.NewFailover(
+		r2.New(cfg.R2AccountID, cfg.R2AccessKeyID, cfg.R2SecretAccessKey, cfg.R2BucketLaporan, ""),
 		vercelblob.New(cfg.ReportBlobReadWriteToken, vercelblob.Private),
 		supabase.New(cfg.SupabaseURL, cfg.SupabaseServiceKey, cfg.SupabaseBucketLaporan),
 	)

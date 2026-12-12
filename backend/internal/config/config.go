@@ -64,6 +64,15 @@ type Config struct {
 	PublicBlobReadWriteToken string
 	ReportBlobReadWriteToken string
 
+	// R2 (Cloudflare) menjadi penyimpanan utama berkas bila terkonfigurasi;
+	// Vercel Blob dan Supabase Storage tetap menjadi fallback berurutan.
+	R2AccountID       string
+	R2AccessKeyID     string
+	R2SecretAccessKey string
+	R2PublicBaseURL   string
+	R2BucketPublic    string
+	R2BucketLaporan   string
+
 	OllamaURL    string
 	OllamaModel  string
 	OllamaAPIKey string
@@ -106,6 +115,12 @@ func Load() (*Config, error) {
 		SupabaseBucketLaporan:    getEnv("SUPABASE_BUCKET_LAPORAN", "laporan-besar"),
 		PublicBlobReadWriteToken: getEnv("PUBLIC_BLOB_READ_WRITE_TOKEN", ""),
 		ReportBlobReadWriteToken: getEnv("REPORT_BLOB_READ_WRITE_TOKEN", ""),
+		R2AccountID:              getEnv("R2_ACCOUNT_ID", ""),
+		R2AccessKeyID:            getEnv("R2_ACCESS_KEY_ID", ""),
+		R2SecretAccessKey:        getEnv("R2_SECRET_ACCESS_KEY", ""),
+		R2PublicBaseURL:          getEnv("R2_PUBLIC_BASE_URL", "https://assets.algohub.web.id"),
+		R2BucketPublic:           getEnv("R2_BUCKET_PUBLIC", "public-assets"),
+		R2BucketLaporan:          getEnv("R2_BUCKET_LAPORAN", "laporan-besar"),
 		OllamaURL:                getEnv("OLLAMA_URL", "https://router.bynara.id/v1/chat/completions"),
 		OllamaModel:              getEnv("OLLAMA_MODEL", "mimo-v2.5-pro-hermes"),
 		OllamaAPIKey:             getEnv("OLLAMA_API_KEY", ""),

@@ -4,6 +4,15 @@ Semua perubahan penting dicatat di file ini. Format mengikuti [Keep a Changelog]
 
 ## [Belum dirilis]
 
+### Update 6: writer berkas ke Cloudflare R2 (2026-12-12)
+
+#### Ditambahkan
+- `backend/pkg/r2`: client R2/S3 dengan SigV4 manual (stdlib saja) mengikuti interface `objectstore.Client` — Upload, presigned upload/download URL, Delete. Bucket publik mengembalikan URL dari `R2_PUBLIC_BASE_URL`; bucket privat memakai presigned URL.
+- Config env `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BASE_URL` (default `https://assets.algohub.web.id`), `R2_BUCKET_PUBLIC` (default `public-assets`), `R2_BUCKET_LAPORAN` (default `laporan-besar`) di `backend/internal/config` dan `.env.example`.
+
+#### Diubah
+- `backend/internal/app/praktikum.go` dan `elearning.go`: rantai failover penyimpanan menjadi R2 → Vercel Blob → Supabase Storage. Bila env R2 kosong, client R2 nonaktif dan perilaku lama persis dipertahankan, sehingga aman deploy sebelum kredensial R2 diisi.
+
 ### Update 5: hemat kuota Vercel Hobby — autosave & heartbeat (2026-12-12)
 
 #### Latar belakang

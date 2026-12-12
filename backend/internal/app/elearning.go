@@ -20,6 +20,7 @@ import (
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/jwt"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/objectstore"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/ollama"
+	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/r2"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/supabase"
 	"github.com/Lab-Algoritma-dan-Pemrograman/algohub/backend/pkg/vercelblob"
 )
@@ -45,6 +46,7 @@ func newElearning(cfg *config.Config, dbs *database.DBs) *deliveryhttp.Elearning
 	achievements := elusecase.NewAchievementUsecase(unlocked, users, progress, time.Now)
 	learning := elusecase.NewProgressUsecase(users, progress, curriculum, achievements, time.Now)
 	images := objectstore.NewFailover(
+		r2.New(cfg.R2AccountID, cfg.R2AccessKeyID, cfg.R2SecretAccessKey, cfg.R2BucketPublic, cfg.R2PublicBaseURL),
 		vercelblob.New(cfg.PublicBlobReadWriteToken, vercelblob.Public),
 		supabase.New(ecfg.SupabaseURL, ecfg.SupabaseServiceRoleKey, "lesson-images"),
 	)
